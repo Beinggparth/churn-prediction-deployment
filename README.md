@@ -4,7 +4,7 @@ An end-to-end ML deployment: a trained scikit-learn pipeline served by a **FastA
 
 > **Honest scope note:** the bundled model is trained on **synthetic data** to demonstrate the deployment pipeline. Its metrics say nothing about real-world churn. See [Swapping in your own model](#swapping-in-your-own-model).
 
-**Live API:** `<paste your public URL>` &nbsp;|&nbsp; **Live UI:** `<paste your Streamlit URL>` &nbsp;|&nbsp; **Demo video:** `<link>`
+**Live API:** `https://churn-api-g4mb.onrender.com` &nbsp;|&nbsp; **Live UI:** `https://churn-ui-n3yo.onrender.com` &nbsp;|&nbsp; **Demo video:** `<link>`
 
 ## Architecture
 
