@@ -1,0 +1,20 @@
+# Render Blueprint: New + > Blueprint, point at this repo. Creates both services.
+services:
+  - type: web
+    name: churn-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true        # redeploys on every push to the connected branch
+    plan: free
+
+  - type: web
+    name: churn-ui
+    runtime: python
+    buildCommand: pip install -r requirements-ui.txt
+    startCommand: streamlit run frontend/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    autoDeploy: true
+    plan: free
+    envVars:
+      - key: API_BASE_URL
+        sync: false         # set in the dashboard to your API's public URL, e.g. https://churn-api.onrender.com

@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "Churn Prediction API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "base_url", "value": "http://localhost:8000" }],
+  "item": [
+    { "name": "GET /health", "request": { "method": "GET", "url": "{{base_url}}/health" } },
+    { "name": "GET /ready", "request": { "method": "GET", "url": "{{base_url}}/ready" } },
+    { "name": "GET /model-info", "request": { "method": "GET", "url": "{{base_url}}/model-info" } },
+    {
+      "name": "POST /predict - valid",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"tenure_months\": 12, \"monthly_charges_usd\": 70}" },
+        "url": "{{base_url}}/predict"
+      }
+    },
+    {
+      "name": "POST /predict - string value (expect 422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"tenure_months\": \"twelve\", \"monthly_charges_usd\": 70}" },
+        "url": "{{base_url}}/predict"
+      }
+    },
+    {
+      "name": "POST /predict - out of range (expect 422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"tenure_months\": 999, \"monthly_charges_usd\": 70}" },
+        "url": "{{base_url}}/predict"
+      }
+    },
+    {
+      "name": "POST /predict - extra key (expect 422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"tenure_months\": 12, \"monthly_charges_usd\": 70, \"gender\": \"x\"}" },
+        "url": "{{base_url}}/predict"
+      }
+    }
+  ]
+}
